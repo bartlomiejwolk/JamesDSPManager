@@ -1,0 +1,15 @@
+# Build artifacts
+**/obj/
+**/libs/
+**/bin/
+**/build/
+**/.cxx/
+**/*.apk
+**/*.o
+**/*.log
+
+# IDE / OS
+**/*.user
+**/*.suo
+**/*.swp
+.DS_Store

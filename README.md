@@ -121,6 +121,33 @@ Some device does require SELinux workaround to work correctly
 # Contact
 Better contact me by email. Send to james34602@gmail.com
 
+# Retroid Pocket G2 (Android 15) build notes
+These notes document what was required to build a working arm64 `libjamesdsp.so` for G2 integration.
+
+## Build requirements
+- Use Android NDK r29+ (clang). Older NDKs may still work, but r29 was confirmed.
+- Build output location (arm64):
+  - `Main/libjamesdsp/libs/arm64-v8a/libjamesdsp.so`
+
+## Android.mk flags
+- `-mfpu=neon` **must not** be applied to arm64. NDK 29 rejects it for `aarch64`.
+  - Keep `-mfpu=neon` only for `armeabi-v7a`.
+  - Arm64 flags should use `-march=armv8-a` without `-mfpu`.
+
+## Source compatibility fixes (NDK clang)
+These fixes were needed to compile with recent NDK clang:
+- Replace `register int` declarations in C sources with plain `int`.
+- Include `<unistd.h>` in files that call `usleep()` or `getpid()`.
+- Ensure crossfeed signature uses integer channel counts in headers and call sites.
+
+## Runtime validation (G2)
+G2 requires a **64-bit** effect library. A 32-bit `libjamesdsp.so` will be rejected by AudioFlinger.
+When the correct arm64 library loads, `dumpsys media.audio_flinger` will show:
+```
+Libraries loaded:
+ Library jdsp
+```
+
 # Terms and Conditions / License
 The engine frame is based on Antti S. Lankila's DSPManager.
 
