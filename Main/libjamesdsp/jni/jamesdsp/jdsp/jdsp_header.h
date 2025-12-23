@@ -432,6 +432,7 @@ typedef struct str_t_bs2bd
 	/* Buffer of last filtered sample: [0] 1-st channel, [1] 2-d channel */
 	struct { double asis[2], lo[2], hi[2]; } lfs;
 } t_bs2bdp;
+struct dspsys;
 /* Get flevel value that used in function BS2BInit */
 int BS2BCalculateflevel(unsigned int fcut, unsigned int gain);
 void BS2BInit(t_bs2bdp *bs2bdp, unsigned int samplerate, int flevel);

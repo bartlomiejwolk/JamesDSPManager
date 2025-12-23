@@ -110,7 +110,7 @@ int Convolver1DLoadImpulseResponse(JamesDSPLib *jdsp, float *tempImpulseFloat, u
 				jdsp->conv.conv1d2x2_S_S = 0;
 				goto bufDeleteAndUnlock;
 			}
-			jdsp->conv.process = Convolver1DProcessFFTConvolver2x2;
+			jdsp->conv.process = (void(*)(struct dspsys *, size_t))Convolver1DProcessFFTConvolver2x2;
 		}
 		if (impChannels == 2)
 		{
@@ -128,7 +128,7 @@ int Convolver1DLoadImpulseResponse(JamesDSPLib *jdsp, float *tempImpulseFloat, u
 				jdsp->conv.conv1d2x2_S_S = 0;
 				goto bufDeleteAndUnlock;
 			}
-			jdsp->conv.process = Convolver1DProcessFFTConvolver2x2;
+			jdsp->conv.process = (void(*)(struct dspsys *, size_t))Convolver1DProcessFFTConvolver2x2;
 		}
 		if (impChannels == 4)
 		{
@@ -146,7 +146,7 @@ int Convolver1DLoadImpulseResponse(JamesDSPLib *jdsp, float *tempImpulseFloat, u
 				jdsp->conv.conv1d2x4x2_S_S = 0;
 				goto bufDeleteAndUnlock;
 			}
-			jdsp->conv.process = Convolver1DProcessFFTConvolver2x4x2;
+			jdsp->conv.process = (void(*)(struct dspsys *, size_t))Convolver1DProcessFFTConvolver2x4x2;
 		}
 	}
 	else
@@ -169,7 +169,7 @@ int Convolver1DLoadImpulseResponse(JamesDSPLib *jdsp, float *tempImpulseFloat, u
 				jdsp->conv.conv1d2x2_T_S = 0;
 				goto bufDeleteAndUnlock;
 			}
-			jdsp->conv.process = Convolver1DProcessTwoStageFFTConvolver2x2;
+			jdsp->conv.process = (void(*)(struct dspsys *, size_t))Convolver1DProcessTwoStageFFTConvolver2x2;
 		}
 		if (impChannels == 2)
 		{
@@ -187,7 +187,7 @@ int Convolver1DLoadImpulseResponse(JamesDSPLib *jdsp, float *tempImpulseFloat, u
 				jdsp->conv.conv1d2x2_T_S = 0;
 				goto bufDeleteAndUnlock;
 			}
-			jdsp->conv.process = Convolver1DProcessTwoStageFFTConvolver2x2;
+			jdsp->conv.process = (void(*)(struct dspsys *, size_t))Convolver1DProcessTwoStageFFTConvolver2x2;
 		}
 		if (impChannels == 4)
 		{
@@ -205,7 +205,7 @@ int Convolver1DLoadImpulseResponse(JamesDSPLib *jdsp, float *tempImpulseFloat, u
 				jdsp->conv.conv1d2x4x2_T_S = 0;
 				goto bufDeleteAndUnlock;
 			}
-			jdsp->conv.process = Convolver1DProcessTwoStageFFTConvolver2x4x2;
+			jdsp->conv.process = (void(*)(struct dspsys *, size_t))Convolver1DProcessTwoStageFFTConvolver2x4x2;
 		}
 	}
 bufDeleteAndUnlock:
